@@ -1,0 +1,261 @@
+import { useEffect, useRef } from "react";
+import { tsParticles, type Container, type ISourceOptions } from "@tsparticles/engine";
+import { loadSlim } from "@tsparticles/slim";
+import { cn } from "@/lib/utils";
+
+export type AmbientDustVariant = "hero" | "section" | "footer";
+export type AmbientDustTone = "auto" | "dark";
+
+interface AmbientDustProps {
+  variant?: AmbientDustVariant;
+  tone?: AmbientDustTone;
+  className?: string;
+}
+
+let slimInitPromise: Promise<void> | null = null;
+
+function ensureSlimLoaded(): Promise<void> {
+  if (!slimInitPromise) {
+    slimInitPromise = loadSlim(tsParticles);
+  }
+  return slimInitPromise;
+}
+
+function buildOptions(
+  variant: AmbientDustVariant,
+  isDarkSurface: boolean,
+  isMobile: boolean
+): ISourceOptions {
+  const baseCounts: Record<AmbientDustVariant, { desktop: number; mobile: number }> = {
+    hero: { desktop: 46, mobile: 20 },
+    section: { desktop: 30, mobile: 14 },
+    footer: { desktop: 18, mobile: 10 },
+  };
+
+  const count = isMobile ? baseCounts[variant].mobile : baseCounts[variant].desktop;
+
+  const colors = isDarkSurface
+    ? ["#7EB0EE", "#B8C7DB", "#94A3B8", "#DDE6F2"]
+    : ["#1D4E89", "#4B6B94", "#64748B", "#94A3B8"];
+
+  const opacityRange = isDarkSurface
+    ? variant === "footer"
+      ? { min: 0.08, max: 0.28 }
+      : { min: 0.12, max: 0.42 }
+    : variant === "footer"
+      ? { min: 0.07, max: 0.2 }
+      : { min: 0.11, max: 0.32 };
+
+  return {
+    autoPlay: true,
+    fullScreen: { enable: false },
+    background: {
+      color: { value: "transparent" },
+    },
+    fpsLimit: 60,
+    detectRetina: true,
+    interactivity: {
+      events: {
+        onClick: { enable: false, mode: [] },
+        onHover: { enable: false, mode: [] },
+        resize: { enable: true, delay: 0.3 },
+      },
+    },
+    particles: {
+      number: {
+        value: count,
+        density: {
+          enable: true,
+          width: 1200,
+          height: 600,
+        },
+      },
+      color: {
+        value: colors,
+      },
+      shape: {
+        type: "circle",
+      },
+      opacity: {
+        value: opacityRange,
+        animation: {
+          enable: true,
+          speed: 0.35,
+          sync: false,
+        },
+      },
+      size: {
+        // Mostly tiny 1–2px dust specks with a few softly larger particles
+        value: { min: 0.8, max: 2.3 },
+      },
+      links: {
+        enable: false,
+      },
+      collisions: {
+        enable: false,
+      },
+      move: {
+        enable: true,
+        speed: { min: 0.08, max: 0.26 },
+        direction: "none",
+        random: true,
+        straight: false,
+        outModes: {
+          default: "out",
+        },
+      },
+    },
+    pauseOnBlur: true,
+    pauseOnOutsideViewport: true,
+  };
+}
+
+const AmbientDust = ({
+  variant = "hero",
+  tone = "auto",
+  className,
+}: AmbientDustProps) => {
+  const hostRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const hostEl = hostRef.current;
+    if (!hostEl || typeof window === "undefined") return;
+
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotionQuery.matches) {
+      return;
+    }
+
+    let container: Container | undefined;
+    let isDisposed = false;
+    let isInViewport = true;
+    let resizeTimer: number | undefined;
+    let currentIsMobile = window.innerWidth < 768;
+
+    const getIsDarkSurface = () =>
+      tone === "dark" || document.documentElement.classList.contains("dark");
+
+    const syncPlayback = () => {
+      if (!container) return;
+      if (isInViewport && !document.hidden && !reducedMotionQuery.matches) {
+        container.play();
+      } else {
+        container.pause();
+      }
+    };
+
+    const mountParticles = async () => {
+      try {
+        await ensureSlimLoaded();
+        if (isDisposed || !hostRef.current) return;
+
+        if (container) {
+          container.destroy(true);
+          container = undefined;
+        }
+
+        const options = buildOptions(variant, getIsDarkSurface(), currentIsMobile);
+        const created = await tsParticles.load({
+          element: hostRef.current,
+          options,
+        });
+
+        if (isDisposed) {
+          created?.destroy(true);
+          return;
+        }
+
+        container = created;
+        syncPlayback();
+      } catch {
+        // Silently degrade if canvas or WebGL/2D context is unavailable
+      }
+    };
+
+    mountParticles();
+
+    // Pause when scrolled outside viewport
+    const intersectionObserver =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              isInViewport = entry ? entry.isIntersecting : true;
+              syncPlayback();
+            },
+            { threshold: 0.02 }
+          )
+        : null;
+
+    intersectionObserver?.observe(hostEl);
+
+    // Update palette on light/dark theme toggle without React re-renders
+    const themeObserver =
+      tone === "auto"
+        ? new MutationObserver(() => {
+            if (!isDisposed) {
+              mountParticles();
+            }
+          })
+        : null;
+
+    themeObserver?.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    // Respect live prefers-reduced-motion changes
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        container?.destroy(true);
+        container = undefined;
+      } else {
+        mountParticles();
+      }
+    };
+    reducedMotionQuery.addEventListener("change", handleMotionChange);
+
+    // Pause when tab is hidden
+    document.addEventListener("visibilitychange", syncPlayback);
+
+    // Adjust particle count when crossing mobile breakpoint
+    const handleResize = () => {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        const nextMobile = window.innerWidth < 768;
+        if (nextMobile !== currentIsMobile && !isDisposed) {
+          currentIsMobile = nextMobile;
+          mountParticles();
+        }
+      }, 250);
+    };
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      isDisposed = true;
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      intersectionObserver?.disconnect();
+      themeObserver?.disconnect();
+      reducedMotionQuery.removeEventListener("change", handleMotionChange);
+      document.removeEventListener("visibilitychange", syncPlayback);
+      window.removeEventListener("resize", handleResize);
+      if (container) {
+        container.destroy(true);
+        container = undefined;
+      }
+    };
+  }, [variant, tone]);
+
+  return (
+    <div
+      ref={hostRef}
+      aria-hidden="true"
+      className={cn(
+        "absolute inset-0 z-0 pointer-events-none select-none overflow-hidden",
+        className
+      )}
+    />
+  );
+};
+
+export default AmbientDust;

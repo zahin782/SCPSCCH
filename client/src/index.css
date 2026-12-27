@@ -1,0 +1,325 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light Mode: Bright, editorial institutional palette */
+    --background: 220 27% 97%;         /* #F6F7FA subtle cool paper */
+    --foreground: 220 44% 11%;         /* #101928 deep ink navy */
+
+    --card: 0 0% 100%;                 /* #FFFFFF crisp plate */
+    --card-foreground: 220 44% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 44% 11%;
+
+    --primary: 213 65% 33%;            /* #1D4E89 authoritative sapphire */
+    --primary-foreground: 210 40% 99%;
+
+    --secondary: 216 25% 92%;          /* #E5EAF1 cool structural wash */
+    --secondary-foreground: 220 40% 16%;
+
+    --muted: 216 22% 94%;              /* #ECEFF4 */
+    --muted-foreground: 218 17% 37%;   /* #4E5B70 strong editorial contrast */
+
+    --accent: 216 28% 91%;
+    --accent-foreground: 220 44% 11%;
+
+    --destructive: 0 68% 42%;
+    --destructive-foreground: 0 0% 99%;
+
+    --border: 218 20% 86%;             /* #D5DBE5 crisp hairline */
+    --input: 218 20% 84%;
+    --ring: 213 65% 33%;
+
+    --radius: 0.75rem;
+
+    /* Translucent Apple-inspired glass surface variables */
+    --glass-bg: rgba(255, 255, 255, 0.84);
+    --glass-bg-hover: rgba(255, 255, 255, 0.96);
+    --glass-border: rgba(16, 25, 40, 0.085);
+    --glass-border-hover: rgba(29, 78, 137, 0.28);
+    --glass-nav-bg: rgba(246, 247, 250, 0.86);
+    --shadow-glass: 0 1px 2px rgba(16, 25, 40, 0.04), 0 8px 24px -14px rgba(16, 25, 40, 0.08);
+    --shadow-glass-hover: 0 4px 12px rgba(16, 25, 40, 0.05), 0 18px 36px -16px rgba(16, 25, 40, 0.13);
+    --shadow-subtle: 0 1px 3px rgba(16, 25, 40, 0.06);
+
+    /* Surface band contrast */
+    --surface-band: 217 28% 94%;       /* #EBF0F6 alternating editorial section */
+    --surface-ink: 220 45% 11%;        /* #101928 CTA editorial band */
+    --surface-ink-fg: 214 33% 96%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 44% 11%;
+    --sidebar-primary: 213 65% 33%;
+    --sidebar-primary-foreground: 210 40% 99%;
+    --sidebar-accent: 216 28% 91%;
+    --sidebar-accent-foreground: 220 44% 11%;
+    --sidebar-border: 218 20% 86%;
+    --sidebar-ring: 213 65% 33%;
+  }
+
+  .dark {
+    /* Dark Mode: Deep, composed architectural navy */
+    --background: 218 48% 7%;          /* #09101C deep slate-navy */
+    --foreground: 214 32% 93%;         /* #E6ECF5 crisp off-white */
+
+    --card: 218 43% 11%;               /* #101A2B elevated navy plane */
+    --card-foreground: 214 32% 93%;
+
+    --popover: 218 43% 11%;
+    --popover-foreground: 214 32% 93%;
+
+    --primary: 213 78% 66%;            /* #67A4EC clear accessible steel-blue */
+    --primary-foreground: 218 48% 7%;
+
+    --secondary: 217 34% 16%;          /* #1B273C */
+    --secondary-foreground: 214 28% 91%;
+
+    --muted: 218 35% 14%;              /* #172133 */
+    --muted-foreground: 215 19% 68%;   /* #9EACC0 high legibility */
+
+    --accent: 217 34% 19%;
+    --accent-foreground: 214 32% 93%;
+
+    --destructive: 0 68% 58%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 28% 20%;             /* #243247 refined hairline */
+    --input: 217 28% 22%;
+    --ring: 213 78% 66%;
+
+    --glass-bg: rgba(16, 26, 43, 0.78);
+    --glass-bg-hover: rgba(22, 35, 58, 0.9);
+    --glass-border: rgba(230, 236, 245, 0.085);
+    --glass-border-hover: rgba(103, 164, 236, 0.34);
+    --glass-nav-bg: rgba(9, 16, 28, 0.84);
+    --shadow-glass: 0 1px 2px rgba(0, 0, 0, 0.28), 0 14px 32px -16px rgba(0, 0, 0, 0.54);
+    --shadow-glass-hover: 0 4px 12px rgba(0, 0, 0, 0.34), 0 20px 42px -16px rgba(0, 0, 0, 0.62);
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.35);
+
+    --surface-band: 218 44% 9.5%;      /* #0D1626 alternating band */
+    --surface-ink: 218 44% 13%;        /* #131F35 CTA editorial band */
+    --surface-ink-fg: 214 34% 96%;
+
+    --sidebar-background: 218 43% 10%;
+    --sidebar-foreground: 214 32% 93%;
+    --sidebar-primary: 213 78% 66%;
+    --sidebar-primary-foreground: 218 48% 7%;
+    --sidebar-accent: 217 34% 16%;
+    --sidebar-accent-foreground: 214 32% 93%;
+    --sidebar-border: 217 28% 20%;
+    --sidebar-ring: 213 78% 66%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    min-height: 100vh;
+    overflow-x: hidden;
+    caret-color: hsl(var(--primary));
+    transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      color 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.18);
+    color: hsl(var(--foreground));
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.5);
+  }
+}
+
+@layer components {
+  /* Apple-inspired translucent glass surface */
+  .glass-surface,
+  .glass {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .glass-surface-interactive {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow-glass);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    transition: background-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      border-color 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      box-shadow 200ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .glass-surface-interactive:hover {
+    background-color: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--shadow-glass-hover);
+  }
+
+  .glass-nav {
+    background-color: var(--glass-nav-bg);
+    border-bottom: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .surface-band {
+    background-color: hsl(var(--surface-band));
+  }
+
+  .surface-ink {
+    background-color: hsl(var(--surface-ink));
+    color: hsl(var(--surface-ink-fg));
+  }
+
+  /* Editorial nav link hover underline */
+  .nav-link-editorial {
+    position: relative;
+  }
+
+  .nav-link-editorial::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 4px;
+    height: 1.5px;
+    background-color: hsl(var(--primary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-link-editorial:hover::after,
+  .nav-link-editorial[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Ultra-subtle procedural grain texture for editorial depth */
+  .ambient-grain {
+    position: relative;
+  }
+
+  .ambient-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.024;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  .dark .ambient-grain::before {
+    opacity: 0.036;
+  }
+
+  /* Quiet brand-colored horizontal rule accent */
+  .section-accent-rule {
+    width: 28px;
+    height: 1.5px;
+    background-color: hsl(var(--primary));
+    border-radius: 9999px;
+    opacity: 0.8;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page-enter {
+    animation: page-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .reveal-base {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-media {
+    transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

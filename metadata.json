@@ -1,0 +1,8 @@
+{
+  "name": "SCPSC Cyber Hub",
+  "description": "Join SCPSC Cyber Hub, the premier IT club for competitive programming, web development, AI/ML, video editing, and graphics designing. Let's build the future together.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
