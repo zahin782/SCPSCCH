@@ -39,17 +39,17 @@ interface ParticleBuffers {
 }
 
 const DARK_BUCKET_STYLES = [
-  "rgba(235, 240, 248, 0.56)",
-  "rgba(245, 248, 252, 0.80)",
-  "rgba(255, 255, 255, 0.98)",
+  "rgba(235, 240, 248, 0.70)",
+  "rgba(245, 248, 252, 0.88)",
+  "rgba(255, 255, 255, 0.99)",
 ];
 
 const DARK_ACTIVE_STYLE = "rgba(255, 255, 255, 1)";
 
 const LIGHT_BUCKET_STYLES = [
-  "rgba(22, 26, 34, 0.56)",
-  "rgba(12, 15, 20, 0.82)",
-  "rgba(5, 5, 8, 0.98)",
+  "rgba(22, 26, 34, 0.70)",
+  "rgba(12, 15, 20, 0.88)",
+  "rgba(5, 5, 8, 0.99)",
 ];
 
 const LIGHT_ACTIVE_STYLE = "rgba(5, 5, 8, 1)";
@@ -129,8 +129,7 @@ function buildParticlesFromImage(
   const offsetY = (canvasH - drawH) * 0.5;
 
   // Step 3: Render trimmed logo to an offscreen sampling canvas at crisp high density
-  // Use a tight 2px-3px pixel step on the sampling canvas to reliably hit 7,000-10,000 particles
-  const sampleScale = 1.65;
+  const sampleScale = 2.0;
   const offW = Math.max(64, Math.round(drawW * sampleScale));
   const offH = Math.max(32, Math.round(drawH * sampleScale));
   const offCanvas = document.createElement("canvas");
@@ -176,23 +175,25 @@ function buildParticlesFromImage(
     return pts;
   };
 
-  // Start at tight 2px step; gently adapt if above/below target density band (7,000-10,000)
-  let step = 2.1;
+  // Start at tight step for smooth, non-grainy fill; adapt to stay near targetParticles
+  let step = 1.4;
   let rawPoints = collectAtStep(step);
   let pointCount = rawPoints.length / 3;
 
-  if (pointCount > 10500) {
-    step = Math.min(3.0, Math.max(2.2, step * Math.sqrt(pointCount / targetParticles)));
+  const maxAllowed = Math.max(targetParticles, 26000);
+  const minDesired = Math.min(targetParticles * 0.8, 18000);
+
+  if (pointCount > maxAllowed * 1.1) {
+    step = Math.min(2.6, Math.max(1.45, step * Math.sqrt(pointCount / targetParticles)));
     rawPoints = collectAtStep(step);
     pointCount = rawPoints.length / 3;
-  } else if (pointCount < 6800 && pointCount > 0) {
-    step = Math.max(1.35, step * Math.sqrt(pointCount / targetParticles));
+  } else if (pointCount < minDesired && pointCount > 0) {
+    step = Math.max(0.95, step * Math.sqrt(pointCount / targetParticles));
     rawPoints = collectAtStep(step);
     pointCount = rawPoints.length / 3;
   }
 
-  // Uniform deterministic thinning only if still slightly over 10,000
-  const maxAllowed = 10000;
+  // Uniform deterministic thinning only if above maxAllowed
   const keepRatio = pointCount > maxAllowed ? maxAllowed / pointCount : 1;
   const strideIndices: number[] = [];
   for (let i = 0; i < pointCount; i++) {
@@ -222,9 +223,9 @@ function buildParticlesFromImage(
     const sy = rawPoints[srcIdx + 1];
     const strength = rawPoints[srcIdx + 2];
 
-    // Tiny sub-pixel jitter eliminates rigid grid aliasing along diagonal logo edges
-    const jx = (Math.random() - 0.5) * 0.45;
-    const jy = (Math.random() - 0.5) * 0.45;
+    // Tighter jitter for smoother edges and dense micro-particles to eliminate grain
+    const jx = (Math.random() - 0.5) * 0.28;
+    const jy = (Math.random() - 0.5) * 0.28;
 
     const px = offsetX + sx * invScaleX + jx;
     const py = offsetY + sy * invScaleY + jy;
@@ -237,10 +238,10 @@ function buildParticlesFromImage(
     vx[i] = 0;
     vy[i] = 0;
 
-    // Micro-particles between 1.3px and 1.95px using crisp fillRect
-    size[i] = strength > 0.78 ? 1.55 + Math.random() * 0.4 : 1.25 + Math.random() * 0.35;
+    // Fine overlapping micro-particles between 1.15px and 1.65px using crisp fillRect
+    size[i] = strength > 0.78 ? 1.35 + Math.random() * 0.3 : 1.15 + Math.random() * 0.25;
     phase[i] = Math.random() * Math.PI * 2;
-    driftAmp[i] = 0.25 + Math.random() * 0.5;
+    driftAmp[i] = 0.18 + Math.random() * 0.36;
 
     if (strength > 0.86) {
       bucket[i] = 2;
@@ -258,7 +259,7 @@ const ParticleLogoCanvas = ({
   src = "/cyber-hub-logo.png",
   alt = "SCPSC Cyber Hub",
   className,
-  targetParticles = 8600,
+  targetParticles = 22000,
   align = "center",
   padX = 28,
   padY = 24,
@@ -299,8 +300,8 @@ const ParticleLogoCanvas = ({
       vx: 0,
       vy: 0,
       active: false,
-      radius: 84,
-      strength: 5.2,
+      radius: 38,
+      strength: 4.2,
     };
 
     const drawStaticFrame = () => {
@@ -520,7 +521,7 @@ const ParticleLogoCanvas = ({
       if (!buffers || reducedMotionQuery.matches) return;
       // Direct immediate burst impulse for snappy tactile feel
       const { count, x, y, vx, vy } = buffers;
-      const blastRadius = 115;
+      const blastRadius = 75;
       const blastRadiusSq = blastRadius * blastRadius;
       for (let i = 0; i < count; i++) {
         const dx = x[i] - lx;
