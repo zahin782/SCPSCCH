@@ -110,7 +110,7 @@ const Index = () => {
                       align="left"
                       padX={20}
                       padY={18}
-                      canvasClassName="ml-[97px]"
+                      canvasClassName="ml-[14px] md:ml-[97px]"
                     />
                   </div>
 
