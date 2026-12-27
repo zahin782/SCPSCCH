@@ -36,15 +36,15 @@ function buildOptions(
 
   const colors = isDarkSurface
     ? ["#7EB0EE", "#B8C7DB", "#94A3B8", "#DDE6F2"]
-    : ["#1D4E89", "#4B6B94", "#64748B", "#94A3B8"];
+    : ["#1D4E89", "#2563EB", "#3B82F6", "#1E40AF"];
 
   const opacityRange = isDarkSurface
     ? variant === "footer"
       ? { min: 0.08, max: 0.28 }
       : { min: 0.12, max: 0.42 }
     : variant === "footer"
-      ? { min: 0.07, max: 0.2 }
-      : { min: 0.11, max: 0.32 };
+      ? { min: 0.18, max: 0.44 }
+      : { min: 0.22, max: 0.56 };
 
   return {
     autoPlay: true,
@@ -131,9 +131,12 @@ const AmbientDust = ({
     let isInViewport = true;
     let resizeTimer: number | undefined;
     let currentIsMobile = window.innerWidth < 768;
+    let mountSeq = 0;
 
     const getIsDarkSurface = () =>
       tone === "dark" || document.documentElement.classList.contains("dark");
+
+    let lastIsDark = getIsDarkSurface();
 
     const syncPlayback = () => {
       if (!container) return;
@@ -145,22 +148,31 @@ const AmbientDust = ({
     };
 
     const mountParticles = async () => {
+      const seq = ++mountSeq;
       try {
         await ensureSlimLoaded();
-        if (isDisposed || !hostRef.current) return;
+        if (isDisposed || seq !== mountSeq || !hostRef.current) return;
 
         if (container) {
           container.destroy(true);
           container = undefined;
         }
 
+        // Remove any stale canvas and assign a fresh element/id per mount so tsParticles v4 never drops the canvas on theme switch
+        hostRef.current.replaceChildren();
+        const canvasEl = document.createElement("canvas");
+        canvasEl.className = "block w-full h-full pointer-events-none";
+        hostRef.current.appendChild(canvasEl);
+
+        const instanceId = `ambient-dust-${variant}-${seq}-${Math.random().toString(36).slice(2, 8)}`;
         const options = buildOptions(variant, getIsDarkSurface(), currentIsMobile);
         const created = await tsParticles.load({
-          element: hostRef.current,
+          id: instanceId,
+          element: canvasEl,
           options,
         });
 
-        if (isDisposed) {
+        if (isDisposed || seq !== mountSeq) {
           created?.destroy(true);
           return;
         }
@@ -193,7 +205,10 @@ const AmbientDust = ({
     const themeObserver =
       tone === "auto"
         ? new MutationObserver(() => {
-            if (!isDisposed) {
+            if (isDisposed) return;
+            const nextIsDark = getIsDarkSurface();
+            if (nextIsDark !== lastIsDark) {
+              lastIsDark = nextIsDark;
               mountParticles();
             }
           })

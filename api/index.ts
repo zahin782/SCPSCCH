@@ -1,28 +1,19 @@
-import express, { type Request, Response, NextFunction } from "express";
+import express from "express";
+import type { IncomingMessage, ServerResponse } from "http";
 import { registerRoutes } from "../server/routes";
+import { applySecurityMiddleware, safeErrorHandler } from "../server/security";
 
 const app = express();
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
-
-// CORS middleware
-app.use((req, res, next) => {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
-  next();
-});
+applySecurityMiddleware(app);
 
 let initialized = false;
-let initPromise: Promise<any> | null = null;
+let initPromise: Promise<void> | null = null;
 
 async function getApp() {
   if (!initialized) {
     if (!initPromise) {
       initPromise = registerRoutes(app).then(() => {
+        app.use(safeErrorHandler);
         initialized = true;
       });
     }
@@ -31,7 +22,7 @@ async function getApp() {
   return app;
 }
 
-export default async function handler(req: any, res: any) {
+export default async function handler(req: IncomingMessage, res: ServerResponse) {
   const expressApp = await getApp();
-  return expressApp(req, res);
+  return expressApp(req as express.Request, res as express.Response);
 }
