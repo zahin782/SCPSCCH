@@ -2,74 +2,12 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import AmbientDust from "@/components/AmbientDust";
 import CyberButton from "@/components/CyberButton";
-import DomainArtwork, { type DomainKey } from "@/components/DomainArtwork";
+import ExpertiseSection from "@/components/ExpertiseSection";
 import Reveal from "@/components/Reveal";
 import ParticleLogoCanvas from "@/components/ParticleLogoCanvas";
 import HeroNotificationsTile from "@/components/HeroNotificationsTile";
 import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
-
-interface DomainItem {
-  index: string;
-  key: DomainKey;
-  title: string;
-  description: string;
-  surfaceClass: string;
-  spanClass: string;
-}
-
-const domains: DomainItem[] = [
-  {
-    index: "01",
-    key: "cp",
-    title: "Competitive Programming",
-    description:
-      "Sharpen algorithmic thinking, data structures, and problem-solving speed for programming contests.",
-    surfaceClass:
-      "bg-[#F4F7FC] dark:bg-[#111D30] border-[#C1CFE2] dark:border-[#21334D] shadow-glass",
-    spanClass: "lg:col-span-2",
-  },
-  {
-    index: "02",
-    key: "webdev",
-    title: "Web Development",
-    description:
-      "Design and engineer fast, accessible websites and practical full-stack applications.",
-    surfaceClass:
-      "bg-[#F6F6FB] dark:bg-[#131C2D] border-[#C7CADF] dark:border-[#243049] shadow-glass",
-    spanClass: "lg:col-span-2",
-  },
-  {
-    index: "03",
-    key: "aiml",
-    title: "AI / Machine Learning",
-    description:
-      "Explore modern machine learning workflows, computer vision, and intelligent software systems.",
-    surfaceClass:
-      "bg-[#F2F8F8] dark:bg-[#0F1E28] border-[#BCD2D2] dark:border-[#1E3440] shadow-glass",
-    spanClass: "lg:col-span-2",
-  },
-  {
-    index: "04",
-    key: "video",
-    title: "Video Editing",
-    description:
-      "Shape clear visual stories through pacing, sound design, and structured post-production editing.",
-    surfaceClass:
-      "bg-[#FAF7F2] dark:bg-[#1A1C24] border-[#D6CEB8] dark:border-[#2D303C] shadow-glass",
-    spanClass: "lg:col-span-3",
-  },
-  {
-    index: "05",
-    key: "graphics",
-    title: "Graphics Designing",
-    description:
-      "Craft thoughtful visual identities, event posters, typography systems, and digital artwork.",
-    surfaceClass:
-      "bg-[#F8F5FA] dark:bg-[#181B2C] border-[#CEC7DB] dark:border-[#2B2F47] shadow-glass",
-    spanClass: "lg:col-span-3",
-  },
-];
 
 const leadershipPreview = [
   { name: "Saad Bin Tofayel", role: "President", image: "/executives/president.png" },
@@ -157,62 +95,8 @@ const Index = () => {
             </div>
           </section>
 
-          {/* Technology Domains — Editorial 6-Column Balanced Grid */}
-          <section className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-20 md:py-24">
-            <Reveal>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-                <div className="max-w-2xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary mb-2">
-                    Technology Domains
-                  </p>
-                  <h2 className="font-display text-3xl md:text-4xl font-semibold tracking-tight text-foreground">
-                    Five Tracks for Builders &amp; Creators
-                  </h2>
-                </div>
-                <p className="text-sm md:text-base text-muted-foreground max-w-md leading-relaxed">
-                  Structured pathways introducing students to engineering, problem solving, and
-                  digital design.
-                </p>
-              </div>
-            </Reveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5">
-              {domains.map((domain, index) => (
-                <Reveal
-                  key={domain.key}
-                  delay={index * 50}
-                  className={`${domain.spanClass} flex`}
-                >
-                  <article
-                    className={`group w-full rounded-2xl border p-6 sm:p-7 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:shadow-glass-hover hover:border-primary/35 ${domain.surfaceClass}`}
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-3 mb-5">
-                        <span className="font-mono text-xs text-muted-foreground group-hover:text-primary transition-colors tabular-nums">
-                          {domain.index}
-                        </span>
-                        <span
-                          className="h-px w-6 bg-border group-hover:w-10 group-hover:bg-primary/50 transition-all duration-200"
-                          aria-hidden="true"
-                        />
-                      </div>
-
-                      <div className="h-28 sm:h-32 w-full rounded-xl bg-card/90 dark:bg-background/35 border border-border/80 dark:border-white/[0.06] px-4 py-3 mb-6 flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:scale-[1.015] group-hover:border-primary/25">
-                        <DomainArtwork domain={domain.key} />
-                      </div>
-
-                      <h3 className="font-display text-xl font-semibold text-foreground group-hover:text-primary transition-colors tracking-tight mb-2">
-                        {domain.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {domain.description}
-                      </p>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </section>
+          {/* Six Expertise Areas — Asymmetric Editorial Photography Showcase */}
+          <ExpertiseSection />
 
           {/* Visual Storytelling — Inside Cyber Hub (Genuine Club Assets) */}
           <section className="relative overflow-hidden surface-band border-y border-border/80 ambient-grain">
