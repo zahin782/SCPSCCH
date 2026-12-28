@@ -72,7 +72,7 @@ const Navbar = () => {
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
             title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="h-9 w-9 rounded-lg border border-border bg-card/60 hover:bg-accent text-foreground flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="h-9 w-9 rounded-lg border border-border bg-card dark:bg-card/60 hover:bg-accent text-foreground flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {theme === "dark" ? (
               <Sun className="w-4 h-4" aria-hidden="true" />
@@ -99,7 +99,7 @@ const Navbar = () => {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            className="h-9 w-9 rounded-lg border border-border bg-card/60 hover:bg-accent text-foreground flex items-center justify-center transition-colors"
+            className="h-9 w-9 rounded-lg border border-border bg-card dark:bg-card/60 hover:bg-accent text-foreground flex items-center justify-center transition-colors"
           >
             {theme === "dark" ? (
               <Sun className="w-4 h-4" aria-hidden="true" />
@@ -113,7 +113,7 @@ const Navbar = () => {
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isOpen}
-            className="h-9 w-9 rounded-lg border border-border bg-card/60 hover:bg-accent text-foreground flex items-center justify-center transition-colors"
+            className="h-9 w-9 rounded-lg border border-border bg-card dark:bg-card/60 hover:bg-accent text-foreground flex items-center justify-center transition-colors"
           >
             {isOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -122,7 +122,7 @@ const Navbar = () => {
 
       {/* Mobile Navigation Drawer */}
       {isOpen && (
-        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur-lg">
+        <div className="md:hidden border-t border-border bg-card/95 dark:bg-background/95 backdrop-blur-lg shadow-glass">
           <div className="max-w-6xl mx-auto px-5 py-3 flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link

@@ -36,15 +36,19 @@ function buildOptions(
 
   const colors = isDarkSurface
     ? ["#7EB0EE", "#B8C7DB", "#94A3B8", "#DDE6F2"]
-    : ["#1D4E89", "#2563EB", "#3B82F6", "#1E40AF"];
+    : ["#1E3A5F", "#334E68", "#486581", "#2B4C7E"];
 
   const opacityRange = isDarkSurface
     ? variant === "footer"
       ? { min: 0.08, max: 0.28 }
       : { min: 0.12, max: 0.42 }
     : variant === "footer"
-      ? { min: 0.18, max: 0.44 }
-      : { min: 0.22, max: 0.56 };
+      ? { min: 0.28, max: 0.56 }
+      : { min: 0.36, max: 0.72 };
+
+  const sizeRange = isDarkSurface
+    ? { min: 0.8, max: 2.3 }
+    : { min: 1.15, max: 2.85 };
 
   return {
     autoPlay: true,
@@ -85,8 +89,8 @@ function buildOptions(
         },
       },
       size: {
-        // Mostly tiny 1–2px dust specks with a few softly larger particles
-        value: { min: 0.8, max: 2.3 },
+        // Subtle dust specks sized slightly larger in light mode for crisp visibility
+        value: sizeRange,
       },
       links: {
         enable: false,
@@ -122,9 +126,6 @@ const AmbientDust = ({
     if (!hostEl || typeof window === "undefined") return;
 
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotionQuery.matches) {
-      return;
-    }
 
     let container: Container | undefined;
     let isDisposed = false;
@@ -184,7 +185,9 @@ const AmbientDust = ({
       }
     };
 
-    mountParticles();
+    if (!reducedMotionQuery.matches) {
+      mountParticles();
+    }
 
     // Pause when scrolled outside viewport
     const intersectionObserver =
@@ -222,8 +225,10 @@ const AmbientDust = ({
     // Respect live prefers-reduced-motion changes
     const handleMotionChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
+        mountSeq++;
         container?.destroy(true);
         container = undefined;
+        hostRef.current?.replaceChildren();
       } else {
         mountParticles();
       }
@@ -258,6 +263,7 @@ const AmbientDust = ({
         container.destroy(true);
         container = undefined;
       }
+      hostEl.replaceChildren();
     };
   }, [variant, tone]);
 

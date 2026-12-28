@@ -83,7 +83,7 @@ export default function AdminActivity() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search audit events..."
-              className="pl-9 bg-card/80 border-border"
+              className="pl-9 bg-card dark:bg-card/80 border-input"
               aria-label="Search activity log"
             />
           </div>
@@ -95,7 +95,7 @@ export default function AdminActivity() {
               setPage(1);
             }}
           >
-            <SelectTrigger className="w-[160px] bg-card/80 border-border" aria-label="Filter by area">
+            <SelectTrigger className="w-[160px] bg-card dark:bg-card/80 border-input" aria-label="Filter by area">
               <SelectValue placeholder="All Areas" />
             </SelectTrigger>
             <SelectContent>
@@ -152,7 +152,7 @@ export default function AdminActivity() {
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left min-w-[680px]">
                 <thead>
-                  <tr className="border-b border-border text-xs font-medium text-muted-foreground bg-muted/30">
+                  <tr className="border-b border-border text-xs font-medium text-muted-foreground bg-muted/80 dark:bg-muted/30">
                     <th className="py-3 px-5">Action</th>
                     <th className="py-3 px-4">Details</th>
                     <th className="py-3 px-4">Source Hint</th>
@@ -166,7 +166,7 @@ export default function AdminActivity() {
                       className: "text-foreground",
                     };
                     return (
-                      <tr key={entry.id} className="hover:bg-muted/25 transition-colors">
+                      <tr key={entry.id} className="hover:bg-accent/55 dark:hover:bg-muted/25 transition-colors">
                         <td className="py-3 px-5 whitespace-nowrap">
                           <span className={`text-xs font-medium ${meta.className}`}>
                             {meta.label}

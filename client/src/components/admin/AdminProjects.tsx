@@ -256,13 +256,13 @@ export default function AdminProjects() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search projects or tech..."
-              className="pl-9 bg-card/80 border-border"
+              className="pl-9 bg-card dark:bg-card/80 border-input"
               aria-label="Search projects"
             />
           </div>
 
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-            <SelectTrigger className="w-[150px] bg-card/80 border-border" aria-label="Filter by category">
+            <SelectTrigger className="w-[150px] bg-card dark:bg-card/80 border-input" aria-label="Filter by category">
               <SelectValue placeholder="All Categories" />
             </SelectTrigger>
             <SelectContent>
@@ -281,7 +281,7 @@ export default function AdminProjects() {
             className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
               featuredOnly
                 ? "bg-primary/10 border-primary/40 text-primary"
-                : "bg-card/80 border-border text-muted-foreground hover:text-foreground"
+                : "bg-card dark:bg-card/80 border-border text-muted-foreground hover:text-foreground hover:bg-accent/60"
             }`}
           >
             Featured Only
@@ -346,7 +346,7 @@ export default function AdminProjects() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left min-w-[660px]">
               <thead>
-                <tr className="border-b border-border text-xs font-medium text-muted-foreground bg-muted/30">
+                <tr className="border-b border-border text-xs font-medium text-muted-foreground bg-muted/80 dark:bg-muted/30">
                   <th className="py-3 px-5">Project</th>
                   <th className="py-3 px-4">Category</th>
                   <th className="py-3 px-4">Links</th>
@@ -356,7 +356,7 @@ export default function AdminProjects() {
               </thead>
               <tbody className="divide-y divide-border">
                 {filteredProjects.map((proj) => (
-                  <tr key={proj.id} className="hover:bg-muted/25 transition-colors">
+                  <tr key={proj.id} className="hover:bg-accent/55 dark:hover:bg-muted/25 transition-colors">
                     <td className="py-3.5 px-5 max-w-[300px]">
                       <div className="flex items-center gap-1.5 font-medium text-foreground truncate">
                         {proj.featured && (

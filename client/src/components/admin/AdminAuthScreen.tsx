@@ -182,7 +182,7 @@ export default function AdminAuthScreen({
                 autoComplete={setupRequired ? "new-password" : "current-password"}
                 placeholder={setupRequired ? "Minimum 12 characters" : "Enter password"}
                 disabled={submitting || retryCountdown > 0}
-                className="pr-10 bg-background/60 border-border"
+                className="pr-10 bg-background dark:bg-background/60 border-input"
                 required
               />
               <button
@@ -210,7 +210,7 @@ export default function AdminAuthScreen({
                   autoComplete="new-password"
                   placeholder="Re-enter password"
                   disabled={submitting}
-                  className="bg-background/60 border-border"
+                  className="bg-background dark:bg-background/60 border-input"
                   required
                 />
               </div>

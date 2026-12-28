@@ -4,11 +4,11 @@
 
 @layer base {
   :root {
-    /* Light Mode: Bright, editorial institutional palette */
-    --background: 220 27% 97%;         /* #F6F7FA subtle cool paper */
+    /* Light Mode: Bright, editorial institutional palette with clear elevation */
+    --background: 218 26% 93.5%;       /* #E9EEF5 cool neutral page canvas */
     --foreground: 220 44% 11%;         /* #101928 deep ink navy */
 
-    --card: 0 0% 100%;                 /* #FFFFFF crisp plate */
+    --card: 0 0% 100%;                 /* #FFFFFF crisp elevated plate */
     --card-foreground: 220 44% 11%;
 
     --popover: 0 0% 100%;
@@ -17,36 +17,36 @@
     --primary: 213 65% 33%;            /* #1D4E89 authoritative sapphire */
     --primary-foreground: 210 40% 99%;
 
-    --secondary: 216 25% 92%;          /* #E5EAF1 cool structural wash */
-    --secondary-foreground: 220 40% 16%;
+    --secondary: 216 24% 88.5%;        /* #D9E1EC distinct structural wash */
+    --secondary-foreground: 220 42% 14%;
 
-    --muted: 216 22% 94%;              /* #ECEFF4 */
-    --muted-foreground: 218 17% 37%;   /* #4E5B70 strong editorial contrast */
+    --muted: 216 22% 90%;              /* #DFE5EE */
+    --muted-foreground: 218 22% 31%;   /* #3E4B60 strong editorial contrast */
 
-    --accent: 216 28% 91%;
+    --accent: 215 26% 87%;             /* #D4DFEE clear hover state */
     --accent-foreground: 220 44% 11%;
 
     --destructive: 0 68% 42%;
     --destructive-foreground: 0 0% 99%;
 
-    --border: 218 20% 86%;             /* #D5DBE5 crisp hairline */
-    --input: 218 20% 84%;
+    --border: 218 21% 78%;             /* #BBC5D4 clearly visible hairline */
+    --input: 218 20% 73%;              /* #ABB7C9 crisp form border */
     --ring: 213 65% 33%;
 
     --radius: 0.75rem;
 
     /* Translucent Apple-inspired glass surface variables */
-    --glass-bg: rgba(255, 255, 255, 0.84);
-    --glass-bg-hover: rgba(255, 255, 255, 0.96);
-    --glass-border: rgba(16, 25, 40, 0.085);
-    --glass-border-hover: rgba(29, 78, 137, 0.28);
-    --glass-nav-bg: rgba(246, 247, 250, 0.86);
-    --shadow-glass: 0 1px 2px rgba(16, 25, 40, 0.04), 0 8px 24px -14px rgba(16, 25, 40, 0.08);
-    --shadow-glass-hover: 0 4px 12px rgba(16, 25, 40, 0.05), 0 18px 36px -16px rgba(16, 25, 40, 0.13);
-    --shadow-subtle: 0 1px 3px rgba(16, 25, 40, 0.06);
+    --glass-bg: rgba(255, 255, 255, 0.94);
+    --glass-bg-hover: rgba(255, 255, 255, 0.99);
+    --glass-border: rgba(16, 25, 40, 0.14);
+    --glass-border-hover: rgba(29, 78, 137, 0.36);
+    --glass-nav-bg: rgba(248, 250, 253, 0.92);
+    --shadow-glass: 0 1px 2px rgba(16, 25, 40, 0.06), 0 8px 24px -10px rgba(16, 25, 40, 0.12);
+    --shadow-glass-hover: 0 4px 12px rgba(16, 25, 40, 0.08), 0 18px 36px -14px rgba(16, 25, 40, 0.18);
+    --shadow-subtle: 0 1px 3px rgba(16, 25, 40, 0.09), 0 1px 2px rgba(16, 25, 40, 0.05);
 
     /* Surface band contrast */
-    --surface-band: 217 28% 94%;       /* #EBF0F6 alternating editorial section */
+    --surface-band: 217 24% 89.5%;     /* #DCE4EE alternating editorial section */
     --surface-ink: 220 45% 11%;        /* #101928 CTA editorial band */
     --surface-ink-fg: 214 33% 96%;
 
@@ -54,9 +54,9 @@
     --sidebar-foreground: 220 44% 11%;
     --sidebar-primary: 213 65% 33%;
     --sidebar-primary-foreground: 210 40% 99%;
-    --sidebar-accent: 216 28% 91%;
+    --sidebar-accent: 215 26% 87%;
     --sidebar-accent-foreground: 220 44% 11%;
-    --sidebar-border: 218 20% 86%;
+    --sidebar-border: 218 21% 78%;
     --sidebar-ring: 213 65% 33%;
   }
 

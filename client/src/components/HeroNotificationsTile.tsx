@@ -129,7 +129,7 @@ const HeroNotificationsTile = () => {
 
       {/* Subtle status line when falling back to previous updates */}
       {!hasNewAlerts && (
-        <div className="px-5 py-2.5 bg-secondary/45 dark:bg-muted/40 border-b border-border/60 text-xs text-muted-foreground">
+        <div className="px-5 py-2.5 bg-secondary/75 dark:bg-muted/40 border-b border-border/80 text-xs text-muted-foreground">
           No new alerts right now — showing previous club updates.
         </div>
       )}
@@ -182,7 +182,7 @@ const HeroNotificationsTile = () => {
       {/* Footer Link */}
       <Link
         to="/events"
-        className="group px-5 py-3.5 border-t border-border/80 bg-secondary/25 dark:bg-muted/20 hover:bg-accent/50 transition-colors flex items-center justify-between text-xs font-medium text-foreground"
+        className="group px-5 py-3.5 border-t border-border/80 bg-secondary/55 dark:bg-muted/20 hover:bg-accent/70 transition-colors flex items-center justify-between text-xs font-medium text-foreground"
       >
         <span className="group-hover:text-primary transition-colors">
           View all events &amp; archive

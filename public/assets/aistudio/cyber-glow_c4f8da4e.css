@@ -1,0 +1,115 @@
+/* ==========================================================================
+   SCPSC Cyber Hub — Arctic Cyan & Royal Indigo Glow Upgrade
+   --------------------------------------------------------------------------
+   Strictly scoped to `.dark` so Light Mode (html without `.dark`) stays
+   100% untouched. Import this file at the bottom of `index.css` or `globals.css`.
+   ========================================================================== */
+
+/* 1. Deepen dark-mode canvas slightly so cyan/indigo light blooms pop */
+.dark body {
+  background-color: #050714;
+}
+
+/* 2. Upgrade existing `.glass-surface` (Notifications <aside>) in dark mode */
+.dark .glass-surface {
+  position: relative;
+  background: linear-gradient(
+    155deg,
+    rgba(22, 32, 58, 0.46) 0%,
+    rgba(10, 14, 30, 0.66) 100%
+  ) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  border-color: transparent !important;
+  box-shadow:
+    inset 0 1px 0 rgba(224, 242, 254, 0.24),
+    0 24px 60px -12px rgba(2, 6, 23, 0.85),
+    0 0 48px -12px rgba(79, 70, 229, 0.34);
+}
+
+/* Specular Cyan (top-left) -> Indigo (top-right) glass rim border */
+.dark .glass-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgba(125, 211, 252, 0.65) 0%,
+    rgba(129, 140, 248, 0.45) 45%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Ensure the Notifications footer strip stays translucent so aurora shines through */
+.dark .cyber-glass-footer {
+  background: rgba(15, 23, 42, 0.32) !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* 3. Dual-Tone Glowing Primary CTA ("Join Cyber Hub ->" & Header "Join") */
+.dark .cyber-cta-primary {
+  background: linear-gradient(
+    95deg,
+    #38bdf8 0%,
+    #3b82f6 48%,
+    #6366f1 100%
+  ) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(186, 230, 253, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 22px rgba(56, 189, 248, 0.45),
+    0 6px 28px rgba(99, 102, 241, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.dark .cyber-cta-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 0 30px rgba(56, 189, 248, 0.62),
+    0 8px 34px rgba(99, 102, 241, 0.58);
+}
+
+/* 4. Smoked-Glass Secondary CTA ("Learn More") */
+.dark .cyber-cta-secondary {
+  background: rgba(15, 23, 42, 0.48) !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.dark .cyber-cta-secondary:hover {
+  background: rgba(30, 41, 59, 0.68) !important;
+  border-color: rgba(125, 211, 252, 0.55) !important;
+}
+
+/* 5. Subtle Cyan Bloom Behind the Interactive 600x210 Particle Wordmark Canvas */
+.dark .cyber-wordmark-glow {
+  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.26));
+}
+
+/* 6. Active Navbar Link Cyan-Indigo Glow Underline */
+.dark .nav-link-editorial[aria-current="page"]::after,
+.dark .nav-link-editorial.active::after {
+  background: linear-gradient(90deg, #38bdf8, #818cf8);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+
+/* 7. Translucent Navbar in Dark Mode */
+.dark header {
+  background-color: rgba(5, 7, 20, 0.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}

@@ -5,7 +5,7 @@ import AmbientDust from "@/components/AmbientDust";
 
 const Footer: React.FC = () => {
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-card/50 ambient-grain">
+    <footer className="relative overflow-hidden border-t border-border bg-card/95 dark:bg-card/50 ambient-grain">
       <AmbientDust variant="footer" />
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
@@ -119,7 +119,7 @@ const Footer: React.FC = () => {
               <a
                 href="/Cyber_Hub.apk"
                 download="Cyber_Hub.apk"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border bg-background/70 hover:bg-accent text-xs font-medium text-foreground transition-colors"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border bg-background dark:bg-background/70 hover:bg-accent text-xs font-medium text-foreground transition-colors"
               >
                 <Download className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
                 <span>Download Android App (v1.0.0)</span>

@@ -118,7 +118,7 @@ const CertificateSearch = () => {
 
             {/* Right: Authentic Certificate Specimen Preview */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-border bg-secondary/50 dark:bg-card/80 p-3 shadow-glass">
+              <div className="rounded-2xl border border-border bg-card dark:bg-card/80 p-3 shadow-glass">
                 <div className="aspect-[1.414/1] rounded-xl overflow-hidden border border-border bg-white">
                   <img
                     src="/certificates/3s233jksdu3nas31a1qw.png"

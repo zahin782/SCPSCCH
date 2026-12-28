@@ -161,13 +161,13 @@ export default function AdminApplications() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search name, email, or track..."
-            className="pl-9 bg-card/80 border-border"
+            className="pl-9 bg-card dark:bg-card/80 border-input"
             aria-label="Search applications"
           />
         </div>
 
         <div
-          className="flex items-center gap-1 p-1 rounded-lg bg-muted/60 border border-border overflow-x-auto max-w-full"
+          className="flex items-center gap-1 p-1 rounded-lg bg-secondary dark:bg-muted/60 border border-border overflow-x-auto max-w-full"
           role="tablist"
           aria-label="Filter applications by status"
         >
@@ -239,7 +239,7 @@ export default function AdminApplications() {
             <div className={`overflow-x-auto ${isFetching ? "opacity-75 transition-opacity" : ""}`}>
               <table className="w-full text-sm text-left min-w-[700px]">
                 <thead>
-                  <tr className="border-b border-border text-xs font-medium text-muted-foreground bg-muted/30">
+                  <tr className="border-b border-border text-xs font-medium text-muted-foreground bg-muted/80 dark:bg-muted/30">
                     <th className="py-3 px-5">Applicant</th>
                     <th className="py-3 px-4">Track</th>
                     <th className="py-3 px-4">Submitted</th>
@@ -249,7 +249,7 @@ export default function AdminApplications() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   {items.map((app) => (
-                    <tr key={app.id} className="hover:bg-muted/25 transition-colors">
+                    <tr key={app.id} className="hover:bg-accent/55 dark:hover:bg-muted/25 transition-colors">
                       <td className="py-3.5 px-5 max-w-[260px]">
                         <div className="font-medium text-foreground truncate">{app.name}</div>
                         <div className="text-xs text-muted-foreground truncate mt-0.5">

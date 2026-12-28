@@ -199,12 +199,12 @@ export default function AdminEvents() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search events..."
-              className="pl-9 bg-card/80 border-border"
+              className="pl-9 bg-card dark:bg-card/80 border-input"
               aria-label="Search events"
             />
           </div>
           <div
-            className="flex items-center gap-1 p-1 rounded-lg bg-muted/60 border border-border overflow-x-auto max-w-full"
+            className="flex items-center gap-1 p-1 rounded-lg bg-secondary dark:bg-muted/60 border border-border overflow-x-auto max-w-full"
             role="tablist"
             aria-label="Filter events"
           >
@@ -284,7 +284,7 @@ export default function AdminEvents() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm text-left min-w-[640px]">
               <thead>
-                <tr className="border-b border-border text-xs font-medium text-muted-foreground bg-muted/30">
+                <tr className="border-b border-border text-xs font-medium text-muted-foreground bg-muted/80 dark:bg-muted/30">
                   <th className="py-3 px-5">Event</th>
                   <th className="py-3 px-4">Type</th>
                   <th className="py-3 px-4">Date</th>
@@ -294,7 +294,7 @@ export default function AdminEvents() {
               </thead>
               <tbody className="divide-y divide-border">
                 {filteredEvents.map((ev) => (
-                  <tr key={ev.id} className="hover:bg-muted/25 transition-colors">
+                  <tr key={ev.id} className="hover:bg-accent/55 dark:hover:bg-muted/25 transition-colors">
                     <td className="py-3.5 px-5 max-w-[280px]">
                       <div className="flex items-center gap-1.5 font-medium text-foreground truncate">
                         {ev.featured && (

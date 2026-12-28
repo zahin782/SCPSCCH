@@ -1,0 +1,9 @@
+Upgrade the dark-mode visual glow of the SCPSC Cyber Hub Hero, Navbar, and Notifications panel WITHOUT breaking Light Mode (`html.dark` toggle), the interactive 600x210 particle wordmark `<canvas>`, or any other section on the page (Tracks, Programs, CTA Banner, Footer, mobile menu).
+
+Do ONLY the following 4 surgical changes:
+1. Create `src/components/AuroraHeroLayer.tsx` using the exact Canvas 2D + CSS aurora ribbon & illuminated curved perspective mesh component provided in the upgrade kit. Keep `hidden dark:block pointer-events-none` on its root so Light Mode and pointer events stay untouched.
+2. Mount `<AuroraHeroLayer />` inside the Hero section's existing `absolute inset-0 z-0 overflow-hidden` background wrapper.
+3. Add the dark-mode-scoped CSS rules from `src/styles/cyber-glow.css` at the bottom of `globals.css` / `index.css` so `.dark .glass-surface` gets translucent smoked glass (`backdrop-filter: blur(22px) saturate(165%)`) with the cyan-to-indigo specular `::before` gradient rim border.
+4. Add `cyber-cta-primary` to the Hero "Join Cyber Hub" button and Navbar "Join" button, `cyber-cta-secondary` to "Learn More", `cyber-wordmark-glow` to the wrapper around the 600x210 particle wordmark canvas, and `cyber-glass-footer dark:text-sky-400 dark:hover:text-sky-300` to the Notifications "View all events & archive" footer link.
+
+Ensure no parent container between the Hero `<section>` and `<aside class="glass-surface">` has an opaque dark background that would block `backdrop-filter`. Do not replace the interactive particle wordmark `<canvas>` with a static image.

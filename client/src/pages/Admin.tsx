@@ -247,7 +247,7 @@ const Admin = () => {
     <div className="min-h-screen pt-16 flex bg-background text-foreground">
       {/* Desktop Collapsible Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col shrink-0 border-r border-border bg-card/60 backdrop-blur-md transition-[width] duration-200 ${
+        className={`hidden lg:flex flex-col shrink-0 border-r border-border bg-card/95 dark:bg-card/60 backdrop-blur-md transition-[width] duration-200 ${
           sidebarCollapsed ? "w-[68px]" : "w-[248px]"
         }`}
       >
@@ -298,7 +298,7 @@ const Admin = () => {
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Sticky Workspace Top Bar */}
-        <header className="sticky top-16 z-20 h-14 border-b border-border bg-background/85 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-16 z-20 h-14 border-b border-border bg-card/90 dark:bg-background/85 backdrop-blur-md px-4 sm:px-6 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>

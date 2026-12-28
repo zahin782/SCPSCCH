@@ -26,7 +26,7 @@ const domains: DomainItem[] = [
     description:
       "Sharpen algorithmic thinking, data structures, and problem-solving speed for programming contests.",
     surfaceClass:
-      "bg-[#EEF3F9] dark:bg-[#111D30] border-[#D5E1EF] dark:border-[#21334D]",
+      "bg-[#F4F7FC] dark:bg-[#111D30] border-[#C1CFE2] dark:border-[#21334D] shadow-glass",
     spanClass: "lg:col-span-2",
   },
   {
@@ -36,7 +36,7 @@ const domains: DomainItem[] = [
     description:
       "Design and engineer fast, accessible websites and practical full-stack applications.",
     surfaceClass:
-      "bg-[#F1F2F8] dark:bg-[#131C2D] border-[#DCDEEC] dark:border-[#243049]",
+      "bg-[#F6F6FB] dark:bg-[#131C2D] border-[#C7CADF] dark:border-[#243049] shadow-glass",
     spanClass: "lg:col-span-2",
   },
   {
@@ -46,7 +46,7 @@ const domains: DomainItem[] = [
     description:
       "Explore modern machine learning workflows, computer vision, and intelligent software systems.",
     surfaceClass:
-      "bg-[#EDF4F4] dark:bg-[#0F1E28] border-[#D3E3E3] dark:border-[#1E3440]",
+      "bg-[#F2F8F8] dark:bg-[#0F1E28] border-[#BCD2D2] dark:border-[#1E3440] shadow-glass",
     spanClass: "lg:col-span-2",
   },
   {
@@ -56,7 +56,7 @@ const domains: DomainItem[] = [
     description:
       "Shape clear visual stories through pacing, sound design, and structured post-production editing.",
     surfaceClass:
-      "bg-[#F6F3ED] dark:bg-[#1A1C24] border-[#E4DEC9] dark:border-[#2D303C]",
+      "bg-[#FAF7F2] dark:bg-[#1A1C24] border-[#D6CEB8] dark:border-[#2D303C] shadow-glass",
     spanClass: "lg:col-span-3",
   },
   {
@@ -66,7 +66,7 @@ const domains: DomainItem[] = [
     description:
       "Craft thoughtful visual identities, event posters, typography systems, and digital artwork.",
     surfaceClass:
-      "bg-[#F3F1F6] dark:bg-[#181B2C] border-[#DFDAE8] dark:border-[#2B2F47]",
+      "bg-[#F8F5FA] dark:bg-[#181B2C] border-[#CEC7DB] dark:border-[#2B2F47] shadow-glass",
     spanClass: "lg:col-span-3",
   },
 ];
@@ -197,7 +197,7 @@ const Index = () => {
                         />
                       </div>
 
-                      <div className="h-28 sm:h-32 w-full rounded-xl bg-background/60 dark:bg-background/35 border border-black/[0.05] dark:border-white/[0.06] px-4 py-3 mb-6 flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:scale-[1.015] group-hover:border-primary/20">
+                      <div className="h-28 sm:h-32 w-full rounded-xl bg-card/90 dark:bg-background/35 border border-border/80 dark:border-white/[0.06] px-4 py-3 mb-6 flex items-center justify-center overflow-hidden transition-all duration-300 group-hover:scale-[1.015] group-hover:border-primary/25">
                         <DomainArtwork domain={domain.key} />
                       </div>
 

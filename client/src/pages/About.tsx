@@ -53,7 +53,7 @@ const About = () => {
               {/* Milestone 1: August 2024 */}
               <Reveal>
                 <article className="group rounded-2xl border border-border bg-card shadow-glass overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                  <div className="lg:col-span-5 bg-secondary/50 dark:bg-muted/60 ambient-grain p-6 sm:p-8 flex items-center justify-center gap-4 border-b lg:border-b-0 lg:border-r border-border">
+                  <div className="lg:col-span-5 bg-secondary/80 dark:bg-muted/60 ambient-grain p-6 sm:p-8 flex items-center justify-center gap-4 border-b lg:border-b-0 lg:border-r border-border">
                     <div className="relative z-10 w-28 sm:w-32 aspect-square rounded-xl overflow-hidden border border-border bg-white shrink-0">
                       <img
                         src="/executives-2024-25/president.png"
@@ -108,7 +108,7 @@ const About = () => {
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
                   </div>
-                  <div className="lg:col-span-5 bg-secondary/50 dark:bg-muted/60 ambient-grain p-6 sm:p-8 flex items-center justify-center order-1 lg:order-2 border-b lg:border-b-0 lg:border-l border-border">
+                  <div className="lg:col-span-5 bg-secondary/80 dark:bg-muted/60 ambient-grain p-6 sm:p-8 flex items-center justify-center order-1 lg:order-2 border-b lg:border-b-0 lg:border-l border-border">
                     <div className="relative z-10 grid grid-cols-3 gap-2.5 w-full max-w-sm">
                       {[
                         { src: "/executives/president.png", alt: "Saad Bin Tofayel" },
@@ -134,7 +134,7 @@ const About = () => {
               {/* Milestone 3: December 2025 */}
               <Reveal delay={120}>
                 <article className="rounded-2xl border border-border bg-card shadow-glass overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-                  <div className="lg:col-span-5 bg-secondary/50 dark:bg-muted/60 ambient-grain p-6 sm:p-8 flex items-center justify-center gap-3 border-b lg:border-b-0 lg:border-r border-border">
+                  <div className="lg:col-span-5 bg-secondary/80 dark:bg-muted/60 ambient-grain p-6 sm:p-8 flex items-center justify-center gap-3 border-b lg:border-b-0 lg:border-r border-border">
                     <div className="relative z-10 w-3/5 aspect-[16/10] rounded-xl overflow-hidden border border-border bg-card">
                       <img
                         src="/portfoliathon-og.jpg"

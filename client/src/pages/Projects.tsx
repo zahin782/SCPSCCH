@@ -553,7 +553,7 @@ const Projects = () => {
                     className={`text-left rounded-2xl p-5 border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       selected
                         ? "bg-card border-primary shadow-glass ring-1 ring-primary/25"
-                        : "bg-secondary/40 dark:bg-card/50 border-border hover:bg-card hover:border-foreground/20"
+                        : "bg-card/85 dark:bg-card/50 border-border shadow-subtle hover:bg-card hover:border-primary/35 hover:shadow-glass"
                     }`}
                   >
                     <div

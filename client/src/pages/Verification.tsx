@@ -279,7 +279,7 @@ const Verification = () => {
               <div className="lg:col-span-7">
                 <div className="lg:sticky lg:top-24 space-y-4">
                   <GlassCard className="overflow-hidden p-3">
-                    <div className="aspect-[1.414/1] relative bg-muted/50 rounded-xl flex items-center justify-center overflow-hidden">
+                    <div className="aspect-[1.414/1] relative bg-muted rounded-xl flex items-center justify-center overflow-hidden">
                       <img
                         src={data?.image || `/certificates/${id}.png`}
                         alt={`Certificate for ${data.name}`}

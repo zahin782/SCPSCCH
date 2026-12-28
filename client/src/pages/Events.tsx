@@ -102,7 +102,7 @@ const Events = () => {
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl border border-border bg-secondary/45 dark:bg-card/60 p-7 sm:p-9">
+              <div className="rounded-2xl border border-border bg-card dark:bg-card/60 shadow-glass p-7 sm:p-9">
                 <p className="font-display text-lg font-semibold text-foreground">
                   No upcoming events are currently scheduled.
                 </p>

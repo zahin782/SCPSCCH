@@ -181,7 +181,7 @@ export default function AdminOverview({ onNavigate }: AdminOverviewProps) {
               {recentApplications.map((app) => (
                 <div
                   key={app.id}
-                  className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-muted/30 transition-colors"
+                  className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-accent/55 dark:hover:bg-muted/30 transition-colors"
                 >
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-foreground truncate">{app.name}</div>
@@ -220,7 +220,7 @@ export default function AdminOverview({ onNavigate }: AdminOverviewProps) {
               {upcomingEvents.map((ev) => (
                 <div
                   key={ev.id}
-                  className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-muted/30 transition-colors"
+                  className="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-accent/55 dark:hover:bg-muted/30 transition-colors"
                 >
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-foreground truncate">{ev.title}</div>
